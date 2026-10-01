@@ -1,3 +1,7 @@
 data/
 outputs/
 __pycache__/
+tmp/
+assets/course_dataset.csv
+assets/sentiment140_sample.csv
+assets/README.md

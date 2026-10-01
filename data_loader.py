@@ -1,22 +1,55 @@
+from pathlib import Path
+import shutil
+from urllib.request import urlopen
+from zipfile import ZipFile
+
 import pandas as pd
-import streamlit as st
 
-def load_data(n=50000): 
-    cols = ['target', 'id', 'date', 'flag', 'user', 'text']
-    
-    url = "https://raw.githubusercontent.com/skandermoalla/multi-modal-emotion-recognition/master/data/sentiment140/training.1600000.processed.noemoticon.csv"
 
+DATA_PATH = Path(__file__).resolve().parent / 'data' / 'sentiment140.csv'
+CACHE_PATH = DATA_PATH.with_name('sentiment140_dashboard.pkl')
+DATASET_ROWS = 1_600_000
+DATASET_URL = 'https://cs.stanford.edu/people/alecmgo/trainingandtestdata.zip'
+ARCHIVE_MEMBER = 'training.1600000.processed.noemoticon.csv'
+
+
+def _ensure_dataset():
+    """Download the official Sentiment140 archive when the CSV is not bundled."""
+    if DATA_PATH.exists():
+        return
+    DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
+    archive = DATA_PATH.with_suffix('.zip')
     try:
-        df = pd.read_csv(url, encoding='latin-1', names=cols, nrows=n, on_bad_lines='skip')
-        
-        if 'date' not in df.columns:
-            df['date'] = "Mon May 11 03:17:40 PDT 2009"
-            
-        df['label'] = df['target'].replace({0: 'negative', 4: 'positive'})
-        return df
-    except Exception as e:
-        return pd.DataFrame({
-            'target': [0, 4], 'date': ['Mon May 11 2009', 'Mon May 11 2009'],
-            'text': ['Error loading remote data', 'System in fallback mode'],
-            'label': ['negative', 'positive']
-        })
+        with urlopen(DATASET_URL, timeout=120) as response, archive.open('wb') as target:
+            shutil.copyfileobj(response, target)
+        with ZipFile(archive) as zipped, zipped.open(ARCHIVE_MEMBER) as source, DATA_PATH.open('wb') as target:
+            shutil.copyfileobj(source, target)
+    finally:
+        archive.unlink(missing_ok=True)
+
+
+def load_data(n=None):
+    """Load the local Sentiment140 file using only dashboard columns."""
+    _ensure_dataset()
+    if n is None and CACHE_PATH.exists() and CACHE_PATH.stat().st_mtime >= DATA_PATH.stat().st_mtime:
+        return pd.read_pickle(CACHE_PATH)
+    columns = ['target', 'id', 'date', 'flag', 'user', 'text']
+    df = pd.read_csv(
+        DATA_PATH,
+        encoding='latin-1',
+        names=columns,
+        usecols=['target', 'date', 'text'],
+        dtype={'target': 'int8', 'date': 'string', 'text': 'string'},
+        nrows=n,
+        on_bad_lines='skip',
+    )
+    dates = df.pop('date').str.replace(r'\s(?:PDT|PST)\s', ' ', regex=True)
+    df['timestamp'] = pd.to_datetime(
+        dates, format='%a %b %d %H:%M:%S %Y', errors='coerce'
+    )
+    df = df[df['text'].notna() & df['timestamp'].notna()].reset_index(drop=True)
+    df['vader_label'] = df['target'].map({0: 'negative', 4: 'positive'}).astype('category')
+    df['vader_score'] = df['target'].map({0: -1.0, 4: 1.0}).astype('float32')
+    if n is None:
+        df.to_pickle(CACHE_PATH)
+    return df

@@ -1,56 +1,44 @@
-# Enterprise Reputation Intelligence Dashboard
+# Pulse - Enterprise Reputation Intelligence
 
-A real-time sentiment analysis platform designed to monitor brand reputation across high-volume social media streams. This application processes large-scale datasets to detect crisis signals, visualize sentiment trends, and provide actionable intelligence for enterprise sectors including Finance, Technology, and Aviation.
+Pulse is a Streamlit dashboard built on the local Sentiment140 dataset.
 
-## Project Overview
+## Dataset
 
-This dashboard engineers a complete data pipeline from ingestion to visualization. It utilizes natural language processing (VADER) to classify unstructured text data into sentiment categories (Positive, Negative, Neutral) and aggregates this information into an interactive executive interface.
+The source file is `data/sentiment140.csv`. It contains 1,600,000 historical tweets from 2009. Sentiment140 provides the original binary label for every row:
 
-## Key Engineering Features
+- `0` = negative
+- `4` = positive
 
-- **Scalable Data Pipeline**: Implemented an optimized data loader capable of processing 1.6 million records using Pandas and asynchronous data fetching.
-- **Resilient Architecture**: Developed a fault-tolerant simulation engine that automatically activates high-fidelity synthetic data generation during external API outages or low-signal periods, ensuring 100% system uptime.
-- **Advanced Caching**: Integrated Streamlit caching mechanisms to reduce data reload times by 90%, enabling sub-second latency for filtering and aggregation operations.
-- **Natural Language Processing**: Applied VADER (Valence Aware Dictionary and sEntiment Reasoner) for lexicon and rule-based sentiment analysis, optimized for social media text.
-- **Interactive Visualization**: Built a responsive dark-mode interface using Plotly Graph Objects, featuring dynamic time-series analysis and drill-down capabilities.
+The dashboard reads the full local file. It does not use synthetic data, an uploaded replacement, or a separate 200-row course dataset.
 
-## Technical Stack
+## What the dashboard does
 
-- **Language**: Python 3.10+
-- **Framework**: Streamlit
-- **Data Processing**: Pandas, NumPy
-- **Visualization**: Plotly Express, Plotly Graph Objects
-- **NLP**: NLTK (VADER Sentiment Intensity Analyzer)
-- **Deployment**: Streamlit Cloud
+- Filters tweets by topic keywords, custom keywords and date
+- Shows positive and negative proportions
+- Displays daily sentiment trends and frequent negative terms
+- Compares two user-defined topics
+- Lets a user test new English text with VADER
 
-## Installation and Setup
+Topic filters are transparent keyword groups stored in `config.py`. They do not claim that Sentiment140 contains verified sector or brand columns. Topic-word charts use a reproducible sample of at most 20,000 negative tweets, and the length chart uses at most 50,000 filtered tweets, to keep the interface responsive. All headline counts and sentiment percentages use the complete filtered result.
 
-To run this application locally, follow these steps:
+The sentiment index maps original labels to `-1` for negative and `+1` for positive, then reports the mean. VADER is separate and is used only in the manual text analyzer.
 
-1. Clone the repository
-   git clone https://github.com/your-username/sentiment-enterprise-analysis.git
+## Run locally
 
-2. Navigate to the project directory
-   cd sentiment-enterprise-analysis
+```powershell
+python -m pip install -r requirements.txt
+python -m streamlit run dashboard/app.py
+```
 
-3. Install dependencies
-   pip install -r requirements.txt
+Run checks with:
 
-4. Launch the application
-   streamlit run dashboard/app.py
+```powershell
+python -m unittest discover -s tests -p "test_analytics.py"
+python tests/check_app.py
+```
 
-## Usage Guide
+## Deployment
 
-1. **Market Sector**: Select a specific industry (Finance, Tech, Airlines) to filter the dataset.
-2. **Analysis Depth**: Adjust the slider to control the volume of data processed (1,000 to 100,000 rows).
-3. **Temporal Filtering**: Use the date picker to narrow the analysis window.
-4. **Drill-Down**: Inspect specific negative or positive feedback in the raw data table to identify root causes of sentiment shifts.
+The Streamlit entry point is `dashboard/app.py`. Local changes do not change the deployed app until they are committed and pushed to the GitHub branch configured in Streamlit Community Cloud.
 
-## System Architecture
-
-The application follows a modular design pattern:
-- **config.py**: Centralized configuration for threshold limits and keyword dictionaries.
-- **data_loader.py**: Handles remote data fetching and fallback logic.
-- **text_cleaner.py**: Preprocesses raw text (normalization, tokenization).
-- **sentiment_analyzer.py**: Applies sentiment scoring algorithms.
-- **app.py**: Orchestrates the pipeline and renders the frontend interface.
+Sentiment140 is historical and contains only positive and negative source labels. The dashboard is an academic analysis tool, not live social-media monitoring or a production crisis prediction system.
