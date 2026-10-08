@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Pulse reputation intelligence logo</title>
+  <desc id="desc">A dark rounded square containing a mint pulse line inside a conversation bubble</desc>
+  <rect width="256" height="256" rx="58" fill="#101e34"/>
+  <path d="M57 61h142a22 22 0 0 1 22 22v86a22 22 0 0 1-22 22h-75l-39 28 8-28H57a22 22 0 0 1-22-22V83a22 22 0 0 1 22-22Z" fill="#182b47" stroke="#4f76ad" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M55 129h35l14-31 24 63 24-66 18 34h31" fill="none" stroke="#57e3b2" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="201" cy="129" r="7" fill="#ff7185"/>
+</svg>

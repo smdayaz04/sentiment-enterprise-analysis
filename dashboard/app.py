@@ -5,14 +5,20 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
+from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import analytics as a
 import config
 import data_loader
 
-st.set_page_config(page_title='Pulse | Reputation Intelligence', page_icon='◈', layout='wide')
-stylesheet = (Path(__file__).resolve().parents[1] / 'assets' / 'dashboard.css').read_text(encoding='utf-8-sig')
+ASSET_ROOT = Path(__file__).resolve().parents[1] / 'assets'
+st.set_page_config(
+    page_title='Pulse | Reputation Intelligence',
+    page_icon=Image.open(ASSET_ROOT / 'pulse-logo.png'),
+    layout='wide',
+)
+stylesheet = (ASSET_ROOT / 'dashboard.css').read_text(encoding='utf-8-sig')
 st.markdown(f'<style>{stylesheet}</style>', unsafe_allow_html=True)
 
 COLORS = {'positive':'#57e3b2', 'neutral':'#7d8aa8', 'negative':'#ff7185'}
