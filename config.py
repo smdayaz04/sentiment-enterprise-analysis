@@ -13,8 +13,8 @@ LIMITS = {'pos': 0.05, 'neg': -0.05}
 NEG_LIMIT = 40 
 
 BRAND_KEYWORDS = {
-    'Airlines': ['flight', 'airline', 'delay', 'cancel', 'airport', 'plane', 'travel'],
-    'Tech': ['iphone', 'google', 'apple', 'microsoft', 'phone', 'computer', 'software', 'bug'],
-    'Finance': ['bank', 'money', 'cash', 'credit', 'loan', 'pay', 'account', 'rich'],
-    'Food': ['food', 'eat', 'dinner', 'restaurant', 'pizza', 'taste', 'burger', 'lunch']
+    'Customer service': ['service', 'support', 'help', 'reply', 'response', 'customer'],
+    'Delivery': ['delivery', 'deliver', 'shipping', 'shipment', 'package', 'arrived', 'late'],
+    'Product quality': ['product', 'quality', 'broken', 'works', 'damaged', 'excellent'],
+    'Price and payment': ['price', 'cost', 'cheap', 'expensive', 'payment', 'pay', 'refund']
 }

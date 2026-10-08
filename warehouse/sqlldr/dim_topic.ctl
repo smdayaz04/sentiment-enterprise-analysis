@@ -1,0 +1,7 @@
+OPTIONS (SKIP=1)
+LOAD DATA
+INFILE '../csv/dim_topic.csv'
+REPLACE INTO TABLE dim_topic
+FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"'
+TRAILING NULLCOLS
+(topic_key, topic_name CHAR, keywords CHAR)
