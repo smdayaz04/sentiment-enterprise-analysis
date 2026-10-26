@@ -1,4 +1,5 @@
--- CSE4005 Pulse warehouse: run in Oracle 23c before SQL*Loader.
+-- Oracle 23c star schema. Load dimensions before the fact table.
+-- Reset existing warehouse tables.
 BEGIN EXECUTE IMMEDIATE 'DROP TABLE fact_tweet CASCADE CONSTRAINTS'; EXCEPTION WHEN OTHERS THEN NULL; END;
 /
 BEGIN EXECUTE IMMEDIATE 'DROP TABLE dim_date CASCADE CONSTRAINTS'; EXCEPTION WHEN OTHERS THEN NULL; END;
@@ -10,6 +11,7 @@ BEGIN EXECUTE IMMEDIATE 'DROP TABLE dim_topic CASCADE CONSTRAINTS'; EXCEPTION WH
 BEGIN EXECUTE IMMEDIATE 'DROP TABLE dim_polarity CASCADE CONSTRAINTS'; EXCEPTION WHEN OTHERS THEN NULL; END;
 /
 
+-- Date dimension.
 CREATE TABLE dim_date (
   date_key NUMBER(8) PRIMARY KEY,
   full_date DATE NOT NULL,
@@ -20,17 +22,20 @@ CREATE TABLE dim_date (
   year_no NUMBER(4) NOT NULL
 );
 
+-- User dimension.
 CREATE TABLE dim_user (
   user_key NUMBER PRIMARY KEY,
   user_name VARCHAR2(100) NOT NULL UNIQUE
 );
 
+-- Topic dimension.
 CREATE TABLE dim_topic (
   topic_key NUMBER(3) PRIMARY KEY,
   topic_name VARCHAR2(40) NOT NULL UNIQUE,
   keywords VARCHAR2(400)
 );
 
+-- Sentiment dimension.
 CREATE TABLE dim_polarity (
   polarity_key NUMBER(1) PRIMARY KEY,
   source_label NUMBER(1) NOT NULL UNIQUE,
@@ -38,9 +43,11 @@ CREATE TABLE dim_polarity (
   score_value NUMBER(2) NOT NULL
 );
 
+-- Fact table: one row per tweet.
 CREATE TABLE fact_tweet (
   tweet_key NUMBER PRIMARY KEY,
   tweet_id NUMBER(20) NOT NULL UNIQUE,
+  -- Foreign keys connecting the fact table to its dimensions.
   date_key NUMBER(8) NOT NULL REFERENCES dim_date(date_key),
   user_key NUMBER NOT NULL REFERENCES dim_user(user_key),
   topic_key NUMBER(3) NOT NULL REFERENCES dim_topic(topic_key),

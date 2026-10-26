@@ -65,3 +65,5 @@ Run the Oracle DDL, SQL*Loader controls, and OLAP queries on the assigned Oracle
 The Streamlit entry point is `dashboard/app.py`. Local changes do not change the deployed app until they are committed and pushed to the GitHub branch configured in Streamlit Community Cloud.
 
 Sentiment140 is historical and contains only positive and negative source labels. The dashboard is an academic analysis tool, not live social-media monitoring or a production crisis prediction system.
+
+Presentation slides, project reports, and their temporary build files are kept outside this repository. The repository contains the application, coursework data, notebook, tests, and warehouse scripts.

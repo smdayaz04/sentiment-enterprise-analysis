@@ -80,6 +80,7 @@ def chart(fig, height=320, hovermode='x unified'):
 
 @st.cache_data(show_spinner=False)
 def load_full_sentiment140():
+    # Load the full Sentiment140 dataset.
     return data_loader.load_data()
 
 
@@ -276,6 +277,7 @@ with compare:
         st.dataframe(comparison.round(2), hide_index=True, width='stretch')
         st.download_button('↓ Export comparison', comparison.to_csv(index=False).encode(), 'pulse_comparison.csv','text/csv')
 
+# Manual sentiment analysis with VADER.
 with lab:
     section_intro('04', 'Text analyzer', 'Test a new sentence and inspect the analyzer result instantly.', 'pulse')
     text = st.text_area('Mention text', placeholder='Paste a review, support message or social post…', max_chars=10000)
@@ -283,6 +285,7 @@ with lab:
         if not text.strip():
             st.info('Enter some text to analyze.')
         else:
+            # Clean and analyze the entered text.
             result = a.prepare_data(pd.DataFrame({'text':[text]})).iloc[0]
             st.metric('Sentiment', result['vader_label'].title())
             st.metric('VADER compound score', f'{result["vader_score"]:+.3f}')

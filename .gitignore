@@ -7,3 +7,11 @@ assets/sentiment140_sample.csv
 assets/README.md
 warehouse/sqlldr/*.log
 warehouse/sqlldr/*.bad
+
+# Presentation files and temporary chart exports
+*.pptx
+*.ppt
+*.pdf
+*.docx
+*.xlsx
+.chart-data-*/

@@ -1,6 +1,7 @@
 from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer
 import config
 
+# VADER analyzer for manual text input.
 sid = SentimentIntensityAnalyzer()
 
 def analyze_sentiment(df):
@@ -8,9 +9,11 @@ def analyze_sentiment(df):
     labels = []
     
     for text in df['clean_text']:
+        # Calculate the compound sentiment score.
         s = sid.polarity_scores(str(text))['compound']
         scores.append(s)
         
+        # Classify text using the sentiment thresholds.
         if s >= config.LIMITS['pos']:
             labels.append('positive')
         elif s <= config.LIMITS['neg']:
