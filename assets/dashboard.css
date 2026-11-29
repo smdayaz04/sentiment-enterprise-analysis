@@ -53,8 +53,22 @@
 }
 [data-testid="stMainBlockContainer"] { max-width: 1320px; padding: 3rem 2.5rem 4rem; }
 .masthead { display: flex; justify-content: space-between; align-items: center; padding-bottom: .9rem; color: #62566c; font-size: .85rem; }
-.brand-name { font: 700 2.2rem/.9 "Space Grotesk", system-ui, sans-serif; letter-spacing: -.1em; color: #21162a; }
-.brand-name span { color: #6540af; }
+.brand-name {
+  display: inline-flex;
+  align-items: center;
+  gap: .48rem;
+  font: 700 clamp(1.55rem, 4vw, 2.35rem)/1 "Space Grotesk", system-ui, sans-serif;
+  letter-spacing: -.075em;
+  color: #21162a;
+}
+.brand-name::before {
+  content: "";
+  width: .55em;
+  aspect-ratio: 1;
+  border: .11em solid #6540af;
+  border-radius: 50% 50% 50% 15%;
+  transform: rotate(-30deg);
+}
 
 .hero {
   position: relative;

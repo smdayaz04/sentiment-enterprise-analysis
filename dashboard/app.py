@@ -18,7 +18,7 @@ from warehouse_pipeline import SAMPLE_PATH
 ASSET_ROOT = Path(__file__).resolve().parents[1] / 'assets'
 LOGO_PATH = ASSET_ROOT / 'pulse-logo.png'
 st.set_page_config(
-    page_title='Pulse | Reputation Intelligence',
+    page_title='Toneline | Reputation Intelligence',
     page_icon=Image.open(LOGO_PATH),
     layout='wide',
 )
@@ -71,7 +71,7 @@ def load_sample():
 
 
 st.markdown(
-    '<div class="masthead"><span class="brand-name">pulse<span>.</span></span>'
+    '<div class="masthead"><span class="brand-name">Toneline</span>'
     '<span>Sentiment intelligence</span></div>',
     unsafe_allow_html=True,
 )
@@ -257,7 +257,7 @@ with compare:
     else:
         chart(px.bar(comparison,x='Topic',y=['Positive %','Negative %'],barmode='group',color_discrete_sequence=[COLORS['positive'],COLORS['negative']]))
         st.dataframe(comparison.round(2), hide_index=True, width='stretch')
-        st.download_button('↓ Export comparison', comparison.to_csv(index=False).encode(), 'pulse_comparison.csv','text/csv')
+        st.download_button('↓ Export comparison', comparison.to_csv(index=False).encode(), 'toneline_comparison.csv','text/csv')
 
 # Manual sentiment analysis with VADER.
 with lab:
