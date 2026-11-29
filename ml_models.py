@@ -1,4 +1,4 @@
-"""Train and compare the two CSE4005 text-classification algorithms."""
+"""Benchmark two supervised sentiment classifiers on the same held-out tweets."""
 from pathlib import Path
 import json
 
@@ -10,7 +10,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.pipeline import Pipeline
 
-from coursework_pipeline import COURSEWORK_PATH, export_all
+from warehouse_pipeline import SAMPLE_PATH
 
 
 # Save model evaluation results.
@@ -38,9 +38,7 @@ def evaluate_model(name, model, x_train, x_test, y_train, y_test):
     }
 
 
-def train_and_compare(sample_path=COURSEWORK_PATH):
-    if not Path(sample_path).exists():
-        export_all()
+def train_and_compare(sample_path=SAMPLE_PATH, results_path=RESULTS_PATH):
     # Load the cleaned 200-tweet sample.
     sample = pd.read_csv(sample_path)
     # Split the data: 80% training and 20% testing.
@@ -62,9 +60,10 @@ def train_and_compare(sample_path=COURSEWORK_PATH):
     # Evaluate both models on the same test data.
     results = [evaluate_model(name, model, x_train, x_test, y_train, y_test)
                for name, model in models.items()]
-    RESULTS_PATH.parent.mkdir(parents=True, exist_ok=True)
-    # Save metrics and confusion matrices as JSON.
-    RESULTS_PATH.write_text(json.dumps(results, indent=2), encoding='utf-8')
+    if results_path is not None:
+        output = Path(results_path)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(json.dumps(results, indent=2), encoding='utf-8')
     return results
 
 

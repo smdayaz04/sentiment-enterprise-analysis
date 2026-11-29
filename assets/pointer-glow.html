@@ -1,0 +1,50 @@
+<div id="pulse-pointer-glow" aria-hidden="true"></div>
+<script>
+  (() => {
+    const glow = document.getElementById('pulse-pointer-glow');
+    if (!glow || glow.dataset.ready) return;
+    glow.dataset.ready = 'true';
+
+    const controls = [
+      'a', 'button', 'input', 'select', 'textarea', '[role="button"]',
+      '[role="tab"]', '[role="combobox"]', '[role="option"]',
+      '[data-baseweb="select"]', '[data-testid="stDateInput"]',
+      '[data-testid="stPlotlyChart"]', '[data-testid="stDataFrame"]',
+    ].join(',');
+    const restrictedMotion = matchMedia('(prefers-reduced-motion: reduce), (hover: none)');
+    const controller = new AbortController();
+    const options = { signal: controller.signal, passive: true };
+    let frame = 0;
+
+    function hide() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      glow.removeAttribute('data-visible');
+    }
+
+    document.addEventListener('pointermove', (event) => {
+      if (!glow.isConnected) {
+        controller.abort();
+        hide();
+        return;
+      }
+      if (restrictedMotion.matches || event.pointerType !== 'mouse') {
+        hide();
+        return;
+      }
+
+      const { clientX, clientY, target } = event;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        glow.style.transform = `translate3d(${clientX}px, ${clientY}px, 0)`;
+        glow.dataset.tone = target.closest(controls) ? 'quiet'
+          : target.closest('.hero') ? 'hero' : 'ambient';
+        glow.dataset.visible = 'true';
+      });
+    }, options);
+
+    document.documentElement.addEventListener('pointerleave', hide, options);
+    window.addEventListener('blur', hide, options);
+    document.addEventListener('keydown', hide, options);
+  })();
+</script>

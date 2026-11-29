@@ -1,5 +1,6 @@
 from pathlib import Path
 import shutil
+from tempfile import TemporaryDirectory
 from urllib.request import urlopen
 from zipfile import ZipFile
 
@@ -19,14 +20,14 @@ def _ensure_dataset():
     if DATA_PATH.exists():
         return
     DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
-    archive = DATA_PATH.with_suffix('.zip')
-    try:
+    with TemporaryDirectory(dir=DATA_PATH.parent) as staging:
+        archive = Path(staging) / 'sentiment140.zip'
+        extracted = Path(staging) / DATA_PATH.name
         with urlopen(DATASET_URL, timeout=120) as response, archive.open('wb') as target:
             shutil.copyfileobj(response, target)
-        with ZipFile(archive) as zipped, zipped.open(ARCHIVE_MEMBER) as source, DATA_PATH.open('wb') as target:
+        with ZipFile(archive) as zipped, zipped.open(ARCHIVE_MEMBER) as source, extracted.open('wb') as target:
             shutil.copyfileobj(source, target)
-    finally:
-        archive.unlink(missing_ok=True)
+        extracted.replace(DATA_PATH)
 
 
 def load_data(n=None):
@@ -57,5 +58,8 @@ def load_data(n=None):
     df['vader_label'] = df['target'].map({0: 'negative', 4: 'positive'}).astype('category')
     df['vader_score'] = df['target'].map({0: -1.0, 4: 1.0}).astype('float32')
     if n is None:
-        df.to_pickle(CACHE_PATH)
+        with TemporaryDirectory(dir=CACHE_PATH.parent) as staging:
+            cached = Path(staging) / CACHE_PATH.name
+            df.to_pickle(cached)
+            cached.replace(CACHE_PATH)
     return df

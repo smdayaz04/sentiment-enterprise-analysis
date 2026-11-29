@@ -2,13 +2,13 @@ import unittest
 
 import pandas as pd
 
-from coursework_pipeline import build_coursework_sample, build_star_schema, clean_text, validate_schema
+from warehouse_pipeline import SAMPLE_PATH, build_star_schema, clean_text, validate_schema
 
 
-class CourseworkPipelineTests(unittest.TestCase):
+class WarehousePipelineTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.sample = build_coursework_sample()
+        cls.sample = pd.read_csv(SAMPLE_PATH)
         cls.tables = build_star_schema(cls.sample)
 
     def test_sample_shape_and_labels(self):

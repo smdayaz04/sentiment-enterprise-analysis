@@ -1,4 +1,4 @@
-"""Build the small coursework dataset and Oracle star-schema CSV files."""
+"""Build a balanced sentiment sample and export Oracle star-schema tables."""
 from html import unescape
 from pathlib import Path
 import re
@@ -11,7 +11,7 @@ import config
 ROOT = Path(__file__).resolve().parent
 # Raw dataset location.
 RAW_PATH = ROOT / 'data' / 'sentiment140.csv'
-COURSEWORK_PATH = ROOT / 'coursework' / 'sentiment140_coursework_200.csv'
+SAMPLE_PATH = ROOT / 'samples' / 'sentiment140_sample.csv'
 WAREHOUSE_DIR = ROOT / 'warehouse' / 'csv'
 RAW_COLUMNS = ['target', 'id', 'date', 'flag', 'user', 'text']
 FEATURE_COLUMNS = [
@@ -38,7 +38,7 @@ def assign_topic(text):
     return 'General'
 
 
-def build_coursework_sample(raw_path=RAW_PATH, rows_per_label=100):
+def build_balanced_sample(raw_path=RAW_PATH, rows_per_label=100):
     """Return a deterministic 200-row, nine-feature balanced sample."""
     # Import the raw dataset.
     raw = pd.read_csv(raw_path, encoding='latin-1', names=RAW_COLUMNS,
@@ -128,11 +128,11 @@ def validate_schema(tables):
 
 
 def export_all():
-    sample = build_coursework_sample()
-    COURSEWORK_PATH.parent.mkdir(parents=True, exist_ok=True)
+    sample = build_balanced_sample()
+    SAMPLE_PATH.parent.mkdir(parents=True, exist_ok=True)
     WAREHOUSE_DIR.mkdir(parents=True, exist_ok=True)
     # Save the cleaned sample.
-    sample.to_csv(COURSEWORK_PATH, index=False)
+    sample.to_csv(SAMPLE_PATH, index=False)
     # Create and validate the star-schema tables.
     tables = build_star_schema(sample)
     checks = validate_schema(tables)
@@ -144,6 +144,6 @@ def export_all():
 
 if __name__ == '__main__':
     sample, tables, checks = export_all()
-    print(f'Created {len(sample)} coursework rows with {len(sample.columns)} features')
+    print(f'Created {len(sample)} sample rows with {len(sample.columns)} features')
     print(', '.join(f'{name}={len(table)}' for name, table in tables.items()))
     print(checks)
