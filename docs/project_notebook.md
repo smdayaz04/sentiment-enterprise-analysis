@@ -1,6 +1,6 @@
-# Pulse development notes
+# Toneline development notes
 
-Pulse uses Sentiment140 to explore historical tweet volume and sentiment. The dashboard supports the full archive and includes a small balanced preview for local exploration.
+Toneline uses Sentiment140 to explore historical tweet volume and sentiment. The dashboard supports the full archive and includes a small balanced preview for local exploration.
 
 The warehouse pipeline exports a tweet fact table and dimensions for date, user, topic, and sentiment. The SQL scripts demonstrate roll-up, drill-down, slice, dice, pivot, and cube queries over that schema.
 

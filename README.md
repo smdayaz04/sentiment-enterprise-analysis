@@ -1,8 +1,10 @@
-# Pulse
+# Toneline
 
-Pulse is an interactive sentiment dashboard for exploring historical Sentiment140 tweets. Filter by topic, keyword, or date, then inspect daily volume, sentiment shifts, and the tweets behind each result.
+<img src="assets/toneline-logo.svg" alt="Toneline logo" width="72">
 
-## Run Pulse
+Toneline is an interactive sentiment dashboard for exploring historical Sentiment140 tweets. Filter by topic, keyword, or date, then inspect daily volume, sentiment shifts, and the tweets behind each result.
+
+## Run Toneline
 
 ```powershell
 python -m pip install -r requirements.txt

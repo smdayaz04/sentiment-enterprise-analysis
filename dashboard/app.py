@@ -16,7 +16,7 @@ import data_loader
 from warehouse_pipeline import SAMPLE_PATH
 
 ASSET_ROOT = Path(__file__).resolve().parents[1] / 'assets'
-LOGO_PATH = ASSET_ROOT / 'pulse-logo.png'
+LOGO_PATH = ASSET_ROOT / 'toneline-logo.png'
 st.set_page_config(
     page_title='Toneline | Reputation Intelligence',
     page_icon=Image.open(LOGO_PATH),
@@ -70,12 +70,13 @@ def load_sample():
     })
 
 
+brand_logo = b64encode(LOGO_PATH.read_bytes()).decode('ascii')
+brand_image = f'data:image/png;base64,{brand_logo}'
 st.markdown(
-    '<div class="masthead"><span class="brand-name">Toneline</span>'
+    f'<div class="masthead"><span class="brand-name"><img src="{brand_image}" alt="">Toneline</span>'
     '<span>Sentiment intelligence</span></div>',
     unsafe_allow_html=True,
 )
-hero_logo = b64encode(LOGO_PATH.read_bytes()).decode('ascii')
 st.markdown(
     '<div class="hero"><div class="hero-copy"><h1>Reputation<br>overview<span>.</span></h1>'
     '<p>Explore what people said, how sentiment shifted, and which topics drove the conversation.</p></div>'
@@ -83,7 +84,7 @@ st.markdown(
     '<span class="hero-glow"></span>'
     '<span class="hero-orbit"></span><span class="hero-orbit"></span>'
     '<span class="hero-orbit"></span>'
-    f'<img class="hero-logo" src="data:image/png;base64,{hero_logo}" alt="">'
+    f'<img class="hero-logo" src="{brand_image}" alt="">'
     '</div></div>',
     unsafe_allow_html=True,
 )
